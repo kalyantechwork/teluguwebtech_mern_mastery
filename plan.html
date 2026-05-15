@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fee Structure | Telugu WebTech – MERN Stack Training</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #111827;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Utility */
+    .gradient-text {
+      background: linear-gradient(135deg, #0f2b3d, #1e6f5c, #2c9e6f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background: #0f2b3d;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 40px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #1e6f5c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -12px rgba(30,111,92,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #0f2b3d;
+      padding: 10px 24px;
+      font-weight: 600;
+      border-radius: 40px;
+      color: #0f2b3d;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: #0f2b3d;
+      color: white;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: #4b5563;
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+
+    /* Navbar (consistent with main page) */
+    .navbar {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1e6f5c;
+    }
+
+    /* Fee Cards - Enhanced for pricing */
+    .fee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .fee-card {
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      border: 1px solid #eef2f0;
+      position: relative;
+    }
+    .fee-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 45px -15px rgba(0,0,0,0.2);
+    }
+    .card-header {
+      padding: 32px 28px 20px;
+      background: #ffffff;
+      border-bottom: 2px solid #f0f4f9;
+    }
+    .card-header h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef7f3;
+      color: #1e6f5c;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-top: 10px;
+    }
+    .price-tag {
+      background: #0f2b3d;
+      color: white;
+      padding: 18px 28px;
+      text-align: center;
+    }
+    .price-tag .amount {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .price-tag .rupee-symbol {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+    .price-tag small {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    .card-features {
+      padding: 28px;
+      list-style: none;
+    }
+    .card-features li {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .card-features i.fa-check-circle {
+      color: #2c9e6f;
+      font-size: 1.2rem;
+    }
+    .card-footer {
+      padding: 0 28px 32px;
+    }
+    .popular-ribbon {
+      position: absolute;
+      top: 18px;
+      right: -30px;
+      background: #e67e22;
+      color: white;
+      padding: 6px 40px;
+      transform: rotate(45deg);
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 150px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    /* Compare table */
+    .compare-section {
+      background: #ffffff;
+      border-radius: 48px;
+      padding: 48px 32px;
+      margin: 40px 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      border: 1px solid #eef2f0;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e4e7eb;
+    }
+    .compare-table th {
+      font-weight: 700;
+      background: #f8fafc;
+      font-size: 1rem;
+    }
+    .compare-table td i.fa-check {
+      color: #1e6f5c;
+    }
+    .fa-xmark {
+      color: #9ca3af;
+    }
+    .emi-note {
+      background: #eef7f3;
+      border-radius: 28px;
+      padding: 28px;
+      margin-top: 48px;
+      text-align: center;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .card-header h3 {
+        font-size: 1.5rem;
+      }
+      .price-tag .amount {
+        font-size: 2.2rem;
+      }
+      .compare-table th, .compare-table td {
+        font-size: 0.85rem;
+        padding: 12px 6px;
+      }
+    }
+    .back-home {
+      margin-top: 16px;
+      display: inline-block;
+    }
+    .text-muted {
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">Telugu<span class="gradient-text">WebTech</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#fee-plans">Fees & Plans</a></li>
+      <li><a href="#comparison">Compare</a></li>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section for Fee Page -->
+  <section style="padding: 40px 0 20px 0;">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+        <span class="hero-badge" style="background: #e2f0ec; color: #1e6f5c; padding: 6px 18px; border-radius: 40px; display: inline-block; margin-bottom: 20px;"><i class="fas fa-rupee-sign"></i> Transparent Pricing</span>
+        <h1 class="section-title" style="font-size: 2.8rem;">Choose Your <span class="gradient-text">Investment Plan</span></h1>
+        <p class="section-sub" style="margin-bottom: 0;">Affordable, flexible fee structure with EMI options. Get industry-ready skills & lifetime access to recorded sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fee Cards Section -->
+  <section id="fee-plans" style="padding-top: 20px;">
+    <div class="container">
+      <div class="fee-grid">
+        <!-- Short-Term Fast Track: ₹2999 -->
+        <div class="fee-card">
+          <div class="card-header">
+            <h3>Short-Term <br>Fast Track</h3>
+            <span class="badge"><i class="fas fa-rocket"></i> 30 Days Intensive</span>
+          </div>
+          <div class="price-tag">
+            <span class="rupee-symbol">₹</span><span class="amount">2,999</span> <small>+ GST</small>
+            <div style="font-size: 0.75rem; margin-top: 5px;">One-time payment | Lifetime access</div>
+          </div>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> 30+ hours live training</li>
+            <li><i class="fas fa-check-circle"></i> CRUD & REST API projects</li>
+            <li><i class="fas fa-check-circle"></i> Recorded session support</li>
+            <li><i class="fas fa-check-circle"></i> Certificate of completion</li>
+            <li><i class="fas fa-check-circle"></i> Basic frontend + backend</li>
+          </ul>
+          <div class="card-footer">
+            <a href="#" class="btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-arrow-right"></i> Enroll Now</a>
+            <div style="margin-top: 12px; text-align: center; font-size: 0.8rem;"><i class="far fa-clock"></i> EMI starting at ₹299/month</div>
+          </div>
+        </div>
+
+        <!-- Full Stack Professional (60 Days) ₹4999  (Popular)-->
+        <div class="fee-card" style="border: 2px solid #1e6f5c; position: relative;">
+          <div class="popular-ribbon">🔥 MOST POPULAR</div>
+          <div class="card-header">
+            <h3>Full Stack Professional</h3>
+            <span class="badge"><i class="fas fa-award"></i> 60 Days Pro Track</span>
+          </div>
+          <div class="price-tag" style="background: #1e6f5c;">
+            <span class="rupee-symbol">₹</span><span class="amount">4,999</span> <small>+ GST</small>
+            <div style="font-size: 0.75rem; margin-top: 5px;">Best value for career switchers</div>
+          </div>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> 80+ hours of intensive training</li>
+            <li><i class="fas fa-check-circle"></i> E‑commerce + Admin Dashboard</li>
+            <li><i class="fas fa-check-circle"></i> Redux Toolkit, JWT, Docker basics</li>
+            <li><i class="fas fa-check-circle"></i> 1-to-1 Mentorship sessions</li>
+            <li><i class="fas fa-check-circle"></i> Deployment (AWS / Render / Vercel)</li>
+            <li><i class="fas fa-check-circle"></i> Resume & Interview preparation</li>
+          </ul>
+          <div class="card-footer">
+            <a href="#" class="btn-primary" style="width: 100%; justify-content: center; background: #1e6f5c;"><i class="fas fa-gem"></i> Enroll Professional</a>
+            <div style="margin-top: 12px; text-align: center; font-size: 0.8rem;"><i class="fas fa-rupee-sign"></i> EMI options: ₹499/month for 10 months</div>
+          </div>
+        </div>
+
+        <!-- Freelancing Mentorship ₹9999 -->
+        <div class="fee-card">
+          <div class="card-header">
+            <h3>Freelancing Mentorship</h3>
+            <span class="badge"><i class="fas fa-chalkboard-user"></i> 1-on-1 Mentorship</span>
+          </div>
+          <div class="price-tag">
+            <span class="rupee-symbol">₹</span><span class="amount">9,999</span> <small>+ GST</small>
+            <div style="font-size: 0.75rem; margin-top: 5px;">Premium support + career roadmap</div>
+          </div>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> Unlimited freelancing consulting</li>
+            <li><i class="fas fa-check-circle"></i> Client project workflow + proposals</li>
+            <li><i class="fas fa-check-circle"></i> Portfolio building & case studies</li>
+            <li><i class="fas fa-check-circle"></i> Advanced MERN + real freelance projects</li>
+            <li><i class="fas fa-check-circle"></i> Lifetime community & gig support</li>
+            <li><i class="fas fa-check-circle"></i> Personal brand setup (Upwork/Fiverr)</li>
+          </ul>
+          <div class="card-footer">
+            <a href="#" class="btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-handshake"></i> Become Freelancer</a>
+            <div style="margin-top: 12px; text-align: center; font-size: 0.8rem;"><i class="fas fa-calendar-week"></i> Flexible payment plans</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table: what's included in each tier -->
+  <div class="container" id="comparison">
+    <div class="compare-section">
+      <h2 class="section-title" style="margin-bottom: 8px;">📊 Compare <span class="gradient-text">Program Features</span></h2>
+      <p style="margin-bottom: 28px;">Know exactly what you get with each investment — from beginner to freelancing mastery.</p>
+      <div style="overflow-x: auto;">
+        <table class="compare-table">
+          <thead>
+            <tr><th>Features</th><th>Fast Track (₹2999)</th><th>Professional (₹4999)</th><th>Freelancing (₹9999)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Duration</td><td>30 Days</td><td>60 Days</td><td>Flexible / 90 Days support</td></tr>
+            <tr><td>Live Classes (Hours)</td><td>30+ hrs</td><td>80+ hrs</td><td>100+ hrs + 1:1 calls</td></tr>
+            <tr><td>Real-World Projects</td><td>3 Projects</td><td>6+ (E‑commerce, Dashboard)</td><td>8+ with client simulation</td></tr>
+            <tr><td>Mentorship</td><td>Group support</td><td>1-to-1 weekly</td><td>Unlimited 1-to-1</td></tr>
+            <tr><td>Redux Toolkit / Advanced State</td><td><i class="fas fa-xmark"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td></tr>
+            <tr><td>Docker & Deployment (AWS)</td><td>Intro</td><td><i class="fas fa-check"></i> Full</td><td><i class="fas fa-check"></i> Advanced</td></tr>
+            <tr><td>Freelancing Toolkit & Proposals</td><td><i class="fas fa-xmark"></i></td><td><i class="fas fa-xmark"></i></td><td><i class="fas fa-check"></i> Exclusive</td></tr>
+            <tr><td>Certificate + Interview Prep</td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i> Advanced</td><td><i class="fas fa-check"></i> Premium</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMI and Scholarship / additional perks -->
+  <div class="container">
+    <div class="emi-note">
+      <i class="fas fa-hand-holding-usd" style="font-size: 2.5rem; color: #1e6f5c;"></i>
+      <h3 style="margin: 12px 0;">Flexible Payment & EMI Options Available</h3>
+      <p>Zero-cost EMI via credit card or simple instalment plans. Scholarships for students & early bird discounts. <strong>Contact us</strong> for group discounts.</p>
+      <div style="display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 20px;">
+        <span class="join-tag" style="background: #fff;"><i class="fas fa-graduation-cap"></i> Student Discount 10%</span>
+        <span class="join-tag" style="background: #fff;"><i class="fas fa-users"></i> Group of 3 → 15% off</span>
+        <span class="join-tag" style="background: #fff;"><i class="fas fa-trophy"></i> Early bird: ₹500 off</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ / Why pay? value proposition -->
+  <section id="faq" style="padding: 40px 0 60px;">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+        <div style="flex: 1;">
+          <h2 class="section-title" style="font-size: 1.8rem;">❓ Frequently Asked <span class="gradient-text">Questions</span></h2>
+          <ul style="margin-top: 24px; list-style: none;">
+            <li style="margin-bottom: 20px;"><strong><i class="fas fa-question-circle" style="color:#1e6f5c;"></i> Are there any hidden charges?</strong><br>No, the fee mentioned is all-inclusive of training, materials, and certification. GST as applicable.</li>
+            <li style="margin-bottom: 20px;"><strong><i class="fas fa-laptop-code"></i> Can I upgrade from Fast Track to Professional later?</strong><br>Yes, you can pay the difference amount and upgrade within first 15 days.</li>
+            <li style="margin-bottom: 20px;"><strong><i class="fas fa-globe"></i> Is the training available in Telugu?</strong><br>Absolutely! Bilingual (Telugu+English) explanation for better clarity.</li>
+            <li><strong><i class="fas fa-money-bill-wave"></i> Refund policy?</strong><br>7-day money-back guarantee if not satisfied (terms apply).</li>
+          </ul>
+        </div>
+        <div style="flex: 1; background: white; border-radius: 36px; padding: 32px; box-shadow: 0 10px 20px rgba(0,0,0,0.02); border: 1px solid #eef2f0;">
+          <i class="fas fa-headset" style="font-size: 2rem; color: #1e6f5c;"></i>
+          <h3 style="margin: 16px 0;">Still have questions?</h3>
+          <p>Speak with our admissions team to choose the right plan based on your experience & goals.</p>
+          <a href="#" class="btn-outline" style="margin-top: 20px; display: inline-flex;"><i class="fab fa-whatsapp"></i> Chat with advisor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA to Enroll -->
+  <section style="padding: 20px 0 70px;">
+    <div class="container cta-section" style="background: linear-gradient(135deg, #f5f9ff, #ffffff); border-radius: 48px; text-align: center; padding: 52px 32px;">
+      <h2 class="section-title">🚀 Ready to become a <span class="gradient-text">Full Stack Developer?</span></h2>
+      <p style="max-width: 550px; margin: 0 auto 24px;">Invest in your future with industry-ready curriculum & placement assistance.</p>
+      <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        <a href="#" class="btn-primary"><i class="fas fa-credit-card"></i> Enroll Now — Secure your seat</a>
+        <a href="#" class="btn-outline"><i class="fas fa-download"></i> Download Fee Brochure</a>
+      </div>
+      <div class="back-home" style="margin-top: 32px;">
+        <a href="#" style="color: #1e6f5c; text-decoration: none;"><i class="fas fa-arrow-left"></i> Back to Homepage</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container footer-flex">
+    <div>
+      <h3 style="color: white;">Telugu WebTech</h3>
+      <p style="margin-top: 12px;">Full Stack Developer Training <br> MERN | Real-time Projects | Career Guidance</p>
+      <div style="margin-top: 16px; display: flex; gap: 16px;">
+        <i class="fab fa-github"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+    <div>
+      <h4 style="color: white;">Quick Links</h4>
+      <ul style="list-style: none; margin-top: 12px;">
+        <li>Programs & Fees</li>
+        <li>Projects</li>
+        <li>Career path</li>
+        <li>Scholarships</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color: white;">Contact & Support</h4>
+      <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+      <p><i class="fas fa-envelope"></i> hello@teluguwebtech.com</p>
+      <p><i class="fas fa-clock"></i> Support: Mon-Sat, 10AM-7PM</p>
+    </div>
+  </div>
+  <div class="container" style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #2d3a4e;">
+    <p>© 2025 Telugu WebTech — Affordable MERN Stack training with real results. Best price, best value.</p>
+  </div>
+</footer>
+
+</body>
+</html>

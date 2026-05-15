@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Free Resources | Telugu WebTech – Learn MERN Stack in Telugu</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #111827;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Utility */
+    .gradient-text {
+      background: linear-gradient(135deg, #0f2b3d, #1e6f5c, #2c9e6f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background: #0f2b3d;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 40px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #1e6f5c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -12px rgba(30,111,92,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #0f2b3d;
+      padding: 10px 24px;
+      font-weight: 600;
+      border-radius: 40px;
+      color: #0f2b3d;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: #0f2b3d;
+      color: white;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: #4b5563;
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1e6f5c;
+    }
+
+    /* Hero Section for Free Resources */
+    .hero-badge {
+      background: #e2f0ec;
+      color: #1e6f5c;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    /* Resource cards grid */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      margin-top: 20px;
+    }
+    .resource-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.25s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f0;
+    }
+    .resource-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+    }
+    .card-header {
+      background: #0f2b3d;
+      padding: 24px;
+      color: white;
+    }
+    .card-header i {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 24px;
+    }
+    .video-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .video-list li {
+      margin-bottom: 14px;
+      border-bottom: 1px solid #edf2f7;
+      padding-bottom: 10px;
+    }
+    .video-list a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.2s;
+    }
+    .video-list a:hover {
+      color: #1e6f5c;
+    }
+    .play-icon {
+      background: #eef7f3;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e6f5c;
+    }
+    .channel-cta {
+      background: linear-gradient(115deg, #fef9e6, #ffffff);
+      border-radius: 48px;
+      padding: 48px;
+      margin: 40px 0;
+      text-align: center;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .youtube-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .stat-circle {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f2b3d;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">Telugu<span class="gradient-text">WebTech</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#resources">Free Resources</a></li>
+      <li><a href="#playlists">Playlists</a></li>
+      <li><a href="#youtube">YouTube</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section style="padding: 50px 0 30px;">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+        <span class="hero-badge"><i class="fab fa-youtube"></i> 100% Free Telugu Tutorials</span>
+        <h1 class="section-title" style="font-size: 2.8rem;">Free <span class="gradient-text">Learning Resources</span></h1>
+        <p class="section-sub">Start your web development journey with our comprehensive free tutorials. MERN stack, DSA, microservices & more — all in Telugu.</p>
+        <a href="https://www.youtube.com/@teluguwebtechtutorials" target="_blank" class="btn-primary" style="background: #ff0000;"><i class="fab fa-youtube"></i> Visit YouTube Channel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube Stats -->
+  <div class="container">
+    <div class="youtube-stats">
+      <div class="stat-circle"><div class="stat-number">33K+</div><div><i class="fab fa-youtube"></i> Subscribers</div></div>
+      <div class="stat-circle"><div class="stat-number">424+</div><div>Free Videos</div></div>
+      <div class="stat-circle"><div class="stat-number">3+</div><div>Complete Playlists</div></div>
+    </div>
+  </div>
+
+  <!-- Free Resources Section based on actual channel content -->
+  <section id="resources">
+    <div class="container">
+      <h2 class="section-title">📚 <span class="gradient-text">Featured Tutorial Series</span> (తెలుగులో)</h2>
+      <p class="section-sub">Directly sourced from Telugu WebTech YouTube — start learning for free, at your own pace.</p>
+      <div class="resource-grid">
+        
+        <!-- MERN Microservices Series -->
+        <div class="resource-card">
+          <div class="card-header">
+            <i class="fas fa-microservice"></i>
+            <h3>MERN Microservices</h3>
+          </div>
+          <div class="card-body">
+            <p>Build scalable apps using Kafka, JWT & microservices architecture. Latest series.</p>
+            <ul class="video-list">
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> #1 Product Service | Node + MongoDB</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> #2 Auth Service | JWT Authentication</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> #3 Cart Service | Token Validation</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> Demo: MERN + Kafka Integration</a></li>
+            </ul>
+            <a href="https://www.youtube.com/@teluguwebtechtutorials" target="_blank" class="btn-outline" style="margin-top: 16px; display: inline-block;">Watch Playlist →</a>
+          </div>
+        </div>
+
+        <!-- Java DSA Series -->
+        <div class="resource-card">
+          <div class="card-header">
+            <i class="fas fa-code"></i>
+            <h3>Java DSA in Telugu</h3>
+          </div>
+          <div class="card-body">
+            <p>Data Structures & Algorithms for beginners and interview prep.</p>
+            <ul class="video-list">
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> Linked List Introduction 🔥</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> Singly Linked List Implementation</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> More DSA coming soon...</a></li>
+            </ul>
+            <a href="https://www.youtube.com/@teluguwebtechtutorials" target="_blank" class="btn-outline" style="margin-top: 16px;">Explore DSA →</a>
+          </div>
+        </div>
+
+        <!-- Core MERN Stack (implied from channel content) -->
+        <div class="resource-card">
+          <div class="card-header">
+            <i class="fab fa-node-js"></i>
+            <h3>Complete MERN Stack</h3>
+          </div>
+          <div class="card-body">
+            <p>End-to-end full stack tutorials: MongoDB, Express, React, Node.js.</p>
+            <ul class="video-list">
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> Node.js + Express Crash Course</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> React Router & API Integration</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> JWT Authentication Full Guide</a></li>
+              <li><a href="#" target="_blank"><span class="play-icon"><i class="fas fa-play"></i></span> Deployment on Vercel/Render</a></li>
+            </ul>
+            <a href="https://www.youtube.com/@teluguwebtechtutorials" target="_blank" class="btn-outline" style="margin-top: 16px;">View All Videos →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Playlists Section -->
+  <section id="playlists" style="background: #f3f6fc;">
+    <div class="container">
+      <h2 class="section-title">📺 <span class="gradient-text">Complete Playlists</span> for Structured Learning</h2>
+      <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px,1fr));">
+        <div class="resource-card" style="background: white;">
+          <div class="card-header" style="background: #1e6f5c;">
+            <i class="fab fa-node"></i>
+            <h3>Backend Mastery</h3>
+          </div>
+          <div class="card-body">
+            <p>Node.js, Express, MongoDB, Authentication, Microservices</p>
+            <p><strong>30+ videos</strong> | Updated regularly</p>
+          </div>
+        </div>
+        <div class="resource-card" style="background: white;">
+          <div class="card-header" style="background: #1e6f5c;">
+            <i class="fab fa-react"></i>
+            <h3>React Frontend</h3>
+          </div>
+          <div class="card-body">
+            <p>React Hooks, Redux Toolkit, API calls, Admin dashboards</p>
+            <p><strong>25+ videos</strong> | Project-based</p>
+          </div>
+        </div>
+        <div class="resource-card" style="background: white;">
+          <div class="card-header" style="background: #1e6f5c;">
+            <i class="fas fa-database"></i>
+            <h3>Database & DSA</h3>
+          </div>
+          <div class="card-body">
+            <p>MongoDB, Mongoose, SQL basics, Java DSA series</p>
+            <p><strong>15+ videos</strong> | Beginner friendly</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Channel Highlight -->
+  <div class="container" id="youtube">
+    <div class="channel-cta">
+      <i class="fab fa-youtube" style="font-size: 3rem; color: #ff0000;"></i>
+      <h2 style="margin: 16px 0;">Subscribe to <span class="gradient-text">Telugu WebTech</span> on YouTube</h2>
+      <p>Get regular updates on MERN stack, microservices, DSA, and real-time projects — completely free in Telugu + English.</p>
+      <div style="display: flex; gap: 18px; justify-content: center; margin-top: 28px; flex-wrap: wrap;">
+        <a href="https://www.youtube.com/@teluguwebtechtutorials" target="_blank" class="btn-primary" style="background: #ff0000;"><i class="fab fa-youtube"></i> Subscribe Now (33K+)</a>
+        <a href="#" class="btn-outline"><i class="fas fa-bell"></i> Turn on notifications</a>
+      </div>
+      <div style="margin-top: 32px;">
+        <span class="join-tag" style="background: #fff; display: inline-block; padding: 8px 18px; border-radius: 60px;"><i class="fas fa-language"></i> Bilingual: Telugu + English</span>
+        <span class="join-tag" style="background: #fff; display: inline-block; padding: 8px 18px; margin-left: 12px;"><i class="fas fa-laptop-code"></i> Real-world projects</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional free resources: articles & community -->
+  <section style="padding: 40px 0;">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+        <div style="flex:1; background: white; border-radius: 32px; padding: 32px;">
+          <i class="fab fa-github" style="font-size: 2rem; color: #0f2b3d;"></i>
+          <h3 style="margin: 16px 0;">Free GitHub Repositories</h3>
+          <p>Access source code for all projects — microservices, e‑commerce, auth boilerplate. Star and fork to learn.</p>
+          <a href="#" class="btn-outline" style="margin-top: 12px;"><i class="fab fa-github"></i> Explore Code</a>
+        </div>
+        <div style="flex:1; background: white; border-radius: 32px; padding: 32px;">
+          <i class="fas fa-users" style="font-size: 2rem; color: #1e6f5c;"></i>
+          <h3 style="margin: 16px 0;">Free Telegram Community</h3>
+          <p>Join 2000+ learners, doubt solving, daily coding challenges & mentorship updates.</p>
+          <a href="#" class="btn-outline" style="margin-top: 12px;"><i class="fab fa-telegram"></i> Join Community</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA for Paid Programs (Optional) -->
+  <section style="padding: 20px 0 70px;">
+    <div class="container cta-section" style="background: #ffffff; border-radius: 48px; text-align: center; padding: 48px 32px;">
+      <h2 class="section-title">🚀 Ready for <span class="gradient-text">Advanced Mentorship?</span></h2>
+      <p>Get 1:1 guidance, live projects, and placement support with our paid programs.</p>
+      <div style="display: flex; gap: 20px; justify-content: center; margin-top: 28px;">
+        <a href="#" class="btn-primary">View Fee Structure</a>
+        <a href="#" class="btn-outline">Career Path Guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container footer-flex">
+    <div>
+      <h3 style="color: white;">Telugu WebTech</h3>
+      <p style="margin-top: 12px;">Free & Paid MERN Stack Training<br>Learn in Telugu | Build Real Projects</p>
+    </div>
+    <div>
+      <h4 style="color: white;">Free Resources</h4>
+      <ul style="list-style: none; margin-top: 12px;">
+        <li>YouTube Channel</li>
+        <li>GitHub Code</li>
+        <li>DSA Playlist</li>
+        <li>Microservices Series</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color: white;">Contact</h4>
+      <p><i class="fas fa-envelope"></i> hello@teluguwebtech.com</p>
+      <p><i class="fab fa-youtube"></i> /@teluguwebtechtutorials</p>
+    </div>
+  </div>
+  <div class="container" style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #2d3a4e;">
+    <p>© 2025 Telugu WebTech — Empowering Telugu developers with free quality education.</p>
+  </div>
+</footer>
+
+</body>
+</html>
