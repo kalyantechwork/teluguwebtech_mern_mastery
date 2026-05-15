@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Training Programs | Telugu WebTech</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 60px 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Gradient text utility */
+    .gradient-text {
+      background: linear-gradient(135deg, #0f2b3d 0%, #1e6f5c 50%, #2c9e6f 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    /* Section styling */
+    section {
+      padding: 20px 0 60px;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .section-sub {
+      font-size: 1.15rem;
+      color: #475569;
+      max-width: 650px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 20px;
+    }
+
+    /* Enhanced program card */
+    .program-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(2px);
+      border-radius: 36px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(30, 111, 92, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gradient border on hover */
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0f2b3d, #1e6f5c, #2c9e6f, #1e6f5c);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .program-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .program-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.2);
+      border-color: rgba(30, 111, 92, 0.3);
+      background: white;
+    }
+
+    /* Icon styling */
+    .card-icon {
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #eef7f3, #e0f0ea);
+      width: 75px;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      margin-bottom: 28px;
+      color: #1e6f5c;
+      transition: 0.2s;
+    }
+
+    .program-card:hover .card-icon {
+      background: #1e6f5c;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    .program-card h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.3;
+      color: #0f2b3d;
+    }
+
+    .program-card p {
+      color: #475569;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .price {
+      font-weight: 700;
+      background: #f1f5f9;
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      color: #0f2b3d;
+      margin: 12px 0 10px;
+      letter-spacing: -0.2px;
+    }
+
+    /* Button styles */
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #0f2b3d;
+      padding: 10px 28px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 60px;
+      color: #0f2b3d;
+      transition: 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn-outline i {
+      transition: transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #0f2b3d;
+      color: white;
+      border-color: #0f2b3d;
+    }
+
+    .btn-outline:hover i {
+      transform: translateX(4px);
+    }
+
+    /* Badge effect for professional card (optional highlight) */
+    .program-card:nth-child(2) {
+      border: 1px solid rgba(30, 111, 92, 0.4);
+      background: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .section-title {
+        font-size: 1.9rem;
+      }
+      .cards-grid {
+        gap: 24px;
+      }
+      .program-card {
+        padding: 28px 20px;
+      }
+      .program-card h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* subtle pulse animation for CTA */
+    @keyframes subtlePulse {
+      0% { box-shadow: 0 0 0 0 rgba(30,111,92,0.2);}
+      70% { box-shadow: 0 0 0 6px rgba(30,111,92,0);}
+      100% { box-shadow: 0 0 0 0 rgba(30,111,92,0);}
+    }
+
+    .btn-outline:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <section id="programs">
+    <div class="container">
+      <h2 class="section-title">📚 <span class="gradient-text">Training Programs</span> for every goal</h2>
+      <p class="section-sub">Choose your track — fast track, professional or freelancing mentorship with personal 1:1 support.</p>
+      <div class="cards-grid">
+        <!-- Short-Term Fast Track Card -->
+        <div class="program-card">
+          <div class="card-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Short-Term <br> Fast Track</h3>
+          <p>30 Days intensive bootcamp — build CRUD apps, REST APIs and frontend integration. Ideal for beginners quick start.</p>
+          <div class="price">📅 30 Days | 💻 Live + Recorded</div>
+          <a href="#" class="btn-outline" style="margin-top: 12px; display: inline-flex;">Enroll Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Full Stack Professional Card (60 Days) -->
+        <div class="program-card">
+          <div class="card-icon"><i class="fas fa-chalkboard-user"></i></div>
+          <h3>Full Stack Professional <br> (60 Days)</h3>
+          <p>In-depth: Redux Toolkit, real‑time e‑commerce, admin dashboard, Docker basics, deployment. Industry style.</p>
+          <div class="price">🎯 60 Days | 1:1 Mentorship | Projects</div>
+          <a href="syllabus.html" class="btn-outline" style="margin-top: 12px; display: inline-flex;">View Syllabus <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Freelancing Mentorship Card -->
+        <div class="program-card">
+          <div class="card-icon"><i class="fas fa-laptop-house"></i></div>
+          <h3>Freelancing Mentorship</h3>
+          <p>Client project workflow, proposals, pricing strategies, portfolio building. Turn skills into income.</p>
+          <div class="price">💼 Freelancer toolkit + Guidance</div>
+          <a href="#" class="btn-outline" style="margin-top: 12px; display: inline-flex;">Get Mentorship <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
